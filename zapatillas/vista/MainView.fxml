@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.zapatillas.controlador.MainController"
+            prefWidth="1020" prefHeight="660">
+
+    <top>
+        <VBox spacing="12">
+            <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="16">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="SneakerHub — Gestión de Inventario" styleClass="header-title"/>
+                    <Label text="Catálogo de Zapatillas Deportivas y Urbanas" styleClass="header-subtitle"/>
+                </VBox>
+                <HBox spacing="12">
+                    <VBox styleClass="kpi-card" alignment="CENTER_RIGHT">
+                        <Label text="TOTAL REGISTRADAS" styleClass="kpi-label"/>
+                        <Label fx:id="lblTotalElementos" text="0" styleClass="kpi-value"/>
+                    </VBox>
+                    <VBox styleClass="kpi-card" alignment="CENTER_RIGHT">
+                        <Label text="VALOR TOTAL INVENTARIO" styleClass="kpi-label"/>
+                        <Label fx:id="lblSumaPrecios" text="CLP 0" styleClass="kpi-value"/>
+                    </VBox>
+                </HBox>
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="4" right="20" bottom="4" left="20"/>
+                </padding>
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBuscar" promptText="Código (ej. ZAP-1001) o Proveedor..." HBox.hgrow="ALWAYS"/>
+                <Label text="Tipo:"/>
+                <ComboBox fx:id="cbFiltroTipo" prefWidth="150"/>
+                <Button fx:id="btnNuevo" text="+ Nueva Zapatilla" styleClass="btn-primary" onAction="#handleNuevo"/>
+                <Button fx:id="btnEditar" text="Editar" styleClass="btn-secondary" onAction="#handleEditar"/>
+                <Button fx:id="btnEliminar" text="Eliminar" styleClass="btn-danger" onAction="#handleEliminar"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox>
+            <padding>
+                <Insets top="8" right="20" bottom="20" left="20"/>
+            </padding>
+            <TableView fx:id="tablaZapatillas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="100"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="105"/>
+                    <TableColumn fx:id="colMarcaModelo" text="Marca / Modelo" prefWidth="220"/>
+                    <TableColumn fx:id="colTalla" text="Talla" prefWidth="65"/>
+                    <TableColumn fx:id="colProveedor" text="Proveedor" prefWidth="210"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+                    <TableColumn fx:id="colPrecioFinal" text="Precio Final" prefWidth="130"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
